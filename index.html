@@ -1,108 +1,99 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<meta name="description" content="GE-STOCK — gestion de stock et suivi financier hors ligne.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/ge-stock.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/icon-192.svg">
-<link rel="stylesheet" href="./styles.css">
-<title>GE-STOCK</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="description" content="GE-STOCK — gestion de stock hors ligne.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/ge-stock.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icons/icon-192.svg"><link rel="stylesheet" href="./styles.css"><title>GE-STOCK</title>
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar">
-    <a class="brand" href="#" aria-label="GE-STOCK accueil">
-      <img src="./icons/ge-stock.svg" alt="" class="brand-mark">
-      <span><b>GE-STOCK</b><small>GESTION INTELLIGENTE</small></span>
-    </a>
-    <nav class="side-nav" aria-label="Navigation principale">
-      <button class="nav-item active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>Tableau de bord</button>
-      <button class="nav-item" data-page="products"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Marchandises</button>
-      <button class="nav-item" data-page="purchases"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>Achats</button>
-      <button class="nav-item" data-page="sales"><svg viewBox="0 0 24 24"><path d="M4 5h16l-1.5 14h-13L4 5Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Ventes</button>
-      <button class="nav-item" data-page="expenses"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Dépenses</button>
-      <button class="nav-item" data-page="debts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.8-1.8-1.2-3.2-1.2-1.8 0-3 .8-3 2s1.2 1.8 3 2.2 3 1 3 2.4-1.3 2.2-3.2 2.2c-1.4 0-2.7-.5-3.5-1.5M12 5v14"/></svg>Dettes clients</button>
-      <button class="nav-item" data-page="analytics"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>Statistiques</button>
-      <button class="nav-item" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
-    </nav>
-    <div class="sidebar-bottom">
-      <span class="offline-state"><i></i> Fonctionnement local</span>
-      <button class="nav-item" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4L7.1 15a8 8 0 0 1 0-2l-.1-.1-1.4-1.1L7 9.4l1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"/></svg>Paramètres</button>
-    </div>
-  </aside>
-  <main class="main">
-    <header class="topbar">
-      <div><p class="eyebrow" id="today-label">GESTION DU COMMERCE</p><h1 id="page-title">Tableau de bord</h1></div>
-      <div class="top-actions"><span class="local-pill"><i></i> Hors ligne prêt</span><button class="avatar" aria-label="GE-STOCK">GS</button></div>
-    </header>
-    <div id="notice" class="notice" role="status" hidden></div>
-    <section class="page active" id="page-dashboard">
-      <div class="welcome-row"><div><h2>Vue d'ensemble</h2><p>Voici la situation de votre commerce.</p></div><button class="btn btn-dark" data-open="sale-form"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nouvelle vente</button></div>
-      <div class="metric-grid">
-        <article class="metric-card"><span>Valeur du stock</span><strong id="metric-stock">0 FC</strong><small>Au coût d'achat restant</small><svg class="metric-icon" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4ZM3 7v10l9 4 9-4V7M12 11v10"/></svg></article>
-        <article class="metric-card"><span>Ventes du mois</span><strong id="metric-sales">0 FC</strong><small id="metric-sales-count">0 transaction</small><svg class="metric-icon" viewBox="0 0 24 24"><path d="M4 5h16l-1.5 14h-13L4 5ZM8 9V6a4 4 0 0 1 8 0v3"/></svg></article>
-        <article class="metric-card"><span>Bénéfice net du mois</span><strong id="metric-profit">0 FC</strong><small>Après dépenses enregistrées</small><svg class="metric-icon" viewBox="0 0 24 24"><path d="M4 18 9 13l3 3 8-9M14 7h6v6"/></svg></article>
-        <article class="metric-card"><span>Dépenses du mois</span><strong id="metric-expenses">0 FC</strong><small>Charges hors achats de stock</small><svg class="metric-icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></article>
-        <article class="metric-card"><span>Dettes à recouvrer</span><strong id="metric-debts">0 FC</strong><small id="metric-debts-count">0 client débiteur</small><svg class="metric-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.8-1.8-1.2-3.2-1.2-1.8 0-3 .8-3 2s1.2 1.8 3 2.2 3 1 3 2.4-1.3 2.2-3.2 2.2M12 5v14"/></svg></article>
-      </div>
-      <div class="content-grid">
-        <article class="panel"><div class="panel-head"><div><h3>Activité récente</h3><p>Les dernières opérations du commerce</p></div><button class="text-btn" data-page="history">Tout voir</button></div><div id="recent-list" class="activity-list"><div class="empty-state">Aucune opération pour le moment.</div></div></article>
-        <article class="panel"><div class="panel-head"><div><h3>Alertes de stock</h3><p>Produits à réapprovisionner</p></div></div><div id="low-stock-list" class="simple-list"><div class="empty-state">Aucune alerte.</div></div></article>
-      </div>
-    </section>
-    <section class="page" id="page-products">
-      <div class="section-heading"><div><h2>Marchandises</h2><p>Catalogue et quantités disponibles.</p></div><button class="btn btn-dark" data-open="product-form">Ajouter un produit</button></div>
-      <div class="toolbar"><input id="product-search" type="search" placeholder="Rechercher une marchandise…"><span id="product-count" class="muted">0 produit</span></div>
-      <div class="table-wrap"><table><thead><tr><th>Produit</th><th>Stock disponible</th><th>Prix d'achat moyen</th><th>Prix de vente</th><th>Valeur du stock</th><th></th></tr></thead><tbody id="products-table"></tbody></table></div>
-    </section>
-    <section class="page" id="page-purchases">
-      <div class="section-heading"><div><h2>Achats & approvisionnement</h2><p>Chaque achat crée un lot distinct pour le calcul FIFO.</p></div></div>
-      <div class="form-panel"><form id="purchase-form" class="entry-form"><label>Marchandise<select name="productId" required id="purchase-product"></select></label><label>Quantité<input name="quantity" type="number" min="0.001" step="any" required placeholder="Ex. 20"></label><label>Prix d'achat unitaire<input name="unitCost" type="number" min="0" step="any" required placeholder="Ex. 1500"></label><label>Date d'achat<input name="date" type="date" required></label><label class="wide">Fournisseur (facultatif)<input name="supplier" placeholder="Nom du fournisseur"></label><button class="btn btn-dark" type="submit">Enregistrer l'achat</button></form></div>
-      <article class="panel"><div class="panel-head"><div><h3>Derniers approvisionnements</h3><p>Historique des lots achetés.</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Produit</th><th>Quantité</th><th>Prix unitaire</th><th>Total</th><th>Fournisseur</th></tr></thead><tbody id="purchases-table"></tbody></table></div></article>
-    </section>
-    <section class="page" id="page-sales">
-      <div class="section-heading"><div><h2>Ventes</h2><p>Enregistrez les ventes et suivez la marge réelle.</p></div></div>
-      <div class="form-panel"><form id="sale-form" class="entry-form"><label>Marchandise<select name="productId" required id="sale-product"></select></label><label>Quantité vendue<input name="quantity" type="number" min="0.001" step="any" required placeholder="Ex. 2"></label><label>Prix de vente unitaire<input name="unitPrice" type="number" min="0" step="any" required placeholder="Ex. 2500"></label><label>Date de vente<input name="date" type="date" required></label><label class="wide">Note (facultatif)<input name="note" placeholder="Détail de la vente"></label><button class="btn btn-dark" type="submit">Enregistrer la vente</button></form></div>
-      <article class="panel"><div class="panel-head"><div><h3>Dernières ventes</h3><p>Le coût des lots est calculé automatiquement en FIFO.</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Produit</th><th>Quantité</th><th>Montant</th><th>Coût</th><th>Marge brute</th></tr></thead><tbody id="sales-table"></tbody></table></div></article>
-    </section>
-    <section class="page" id="page-expenses">
-      <div class="section-heading"><div><h2>Dépenses</h2><p>Suivez les charges du commerce, hors achats de marchandises.</p></div></div>
-      <div class="form-panel"><form id="expense-form" class="entry-form"><label>Libellé<input name="label" required placeholder="Ex. Transport, loyer…"></label><label>Montant<input name="amount" type="number" min="0.01" step="any" required placeholder="Ex. 5000"></label><label>Catégorie<select name="category"><option>Transport</option><option>Loyer</option><option>Électricité</option><option>Salaire</option><option>Communication</option><option>Autre</option></select></label><label>Date<input name="date" type="date" required></label><button class="btn btn-dark" type="submit">Enregistrer la dépense</button></form></div>
-      <article class="panel"><div class="panel-head"><div><h3>Historique des dépenses</h3></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th></tr></thead><tbody id="expenses-table"></tbody></table></div></article>
-    </section>
-    <section class="page" id="page-debts">
-      <div class="section-heading"><div><h2>Dettes clients</h2><p>Suivez les ventes à crédit, les remboursements et les soldes à recouvrer.</p></div></div>
-      <div class="metric-grid three"><article class="metric-card"><span>Total restant dû</span><strong id="debts-outstanding">0 FC</strong><small>Montant à récupérer</small></article><article class="metric-card"><span>Créances ouvertes</span><strong id="debts-open-count">0</strong><small>Clients avec un solde</small></article><article class="metric-card"><span>Remboursements reçus</span><strong id="debts-paid-total">0 FC</strong><small>Total déjà encaissé</small></article></div>
-      <div class="form-panel"><h3>Enregistrer une dette</h3><form id="debt-form" class="entry-form"><label>Nom du client<input name="customer" required maxlength="100" placeholder="Nom du client"></label><label>Téléphone (facultatif)<input name="phone" type="tel" placeholder="Numéro du client"></label><label>Montant dû<input name="amount" type="number" min="0.01" step="any" required placeholder="Ex. 25000"></label><label>Date de la dette<input name="date" type="date" required></label><label>Échéance (facultatif)<input name="dueDate" type="date"></label><label class="wide">Motif / marchandise<input name="description" placeholder="Ex. 2 sacs de riz"></label><button class="btn btn-dark" type="submit">Enregistrer la dette</button></form></div>
-      <article class="panel"><div class="panel-head"><div><h3>Dettes en cours</h3><p>Enregistrez un remboursement partiel ou total pour chaque client.</p></div></div><div class="table-wrap"><table><thead><tr><th>Client</th><th>Motif</th><th>Date / échéance</th><th>Montant initial</th><th>Déjà payé</th><th>Reste dû</th><th>Action</th></tr></thead><tbody id="debts-table"></tbody></table></div></article>
-      <article class="panel"><div class="panel-head"><div><h3>Historique des remboursements</h3></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Montant reçu</th><th>Note</th></tr></thead><tbody id="debt-payments-table"></tbody></table></div></article>
-    </section>
-    <section class="page" id="page-analytics">
-      <div class="section-heading"><div><h2>Statistiques</h2><p>Comprenez la vitesse de vente et la rentabilité de vos marchandises.</p></div><select id="analytics-period" class="period-select"><option value="month">Ce mois</option><option value="all">Depuis le début</option></select></div>
-      <div class="metric-grid three"><article class="metric-card"><span>Quantités vendues</span><strong id="stat-quantity">0</strong><small>Unités sur la période</small></article><article class="metric-card"><span>Marge brute</span><strong id="stat-margin">0 FC</strong><small>Avant les dépenses</small></article><article class="metric-card"><span>Durée moyenne estimée</span><strong id="stat-duration">—</strong><small>Basée sur les ventes observées</small></article></div>
-      <article class="panel"><div class="panel-head"><div><h3>Vitesse d'écoulement par produit</h3><p>Moyenne quotidienne et estimation du stock restant.</p></div></div><div class="table-wrap"><table><thead><tr><th>Produit</th><th>Vendu sur la période</th><th>Moyenne / jour</th><th>Stock restant</th><th>Durée restante estimée</th></tr></thead><tbody id="analytics-table"></tbody></table></div></article>
-      <article class="panel"><div class="panel-head"><div><h3>Résultat financier</h3><p>Calcul basé sur les opérations enregistrées.</p></div></div><div id="financial-summary" class="finance-lines"></div></article>
-    </section>
-    <section class="page" id="page-history">
-      <div class="section-heading"><div><h2>Historique</h2><p>Toutes les opérations enregistrées dans GE-STOCK.</p></div><button class="btn btn-light" id="export-csv">Exporter CSV</button></div>
-      <div class="toolbar"><select id="history-filter"><option value="all">Toutes les opérations</option><option value="purchase">Achats</option><option value="sale">Ventes</option><option value="expense">Dépenses</option><option value="debt">Dettes</option><option value="payment">Remboursements</option></select></div>
-      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Quantité</th><th>Montant</th></tr></thead><tbody id="history-table"></tbody></table></div>
-    </section>
-    <section class="page" id="page-settings">
-      <div class="section-heading"><div><h2>Paramètres & sauvegarde</h2><p>Vos données restent sur cet appareil.</p></div></div>
-      <div class="settings-grid">
-        <article class="panel"><h3>Devise</h3><p>Choisissez la devise utilisée dans les calculs et les rapports.</p><form id="currency-form" class="inline-form"><select name="currency" id="currency-select"><option value="FC">Franc congolais (FC)</option><option value="USD">Dollar américain (USD)</option><option value="CDF">CDF</option></select><button class="btn btn-dark">Enregistrer</button></form></article>
-        <article class="panel"><h3>Sauvegarde locale</h3><p>Exportez une copie de toutes vos données ou restaurez une sauvegarde précédente.</p><div class="button-stack"><button class="btn btn-dark" id="backup-export">Télécharger une sauvegarde</button><label class="btn btn-light file-label">Restaurer une sauvegarde<input id="backup-import" type="file" accept="application/json,.json" hidden></label></div></article>
-        <article class="panel"><h3>Installation Android</h3><p>Ajoutez GE-STOCK à l'écran d'accueil depuis le menu de votre navigateur. Une fois chargée, l'application fonctionne hors ligne.</p><p class="muted">La sauvegarde doit être exportée régulièrement, surtout avant de changer de téléphone ou de vider les données du navigateur.</p></article>
-      </div>
-    </section>
-    <footer>GE-STOCK <span>Gestion locale • Données privées sur cet appareil</span></footer>
-  </main>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#" aria-label="GE-STOCK accueil"><img src="./icons/ge-stock.svg" alt="" class="brand-mark"><span><b>GE-STOCK</b></span></a>
+<nav class="side-nav" aria-label="Autres pages">
+<button class="nav-item" data-page="sales"><svg viewBox="0 0 24 24"><path d="M4 5h16l-1.5 14h-13L4 5Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Ventes</button>
+<button class="nav-item" data-page="expenses"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Dépenses</button>
+<button class="nav-item" data-page="debts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8c-2-2-6-1-6 1s2 2 3 2 3 1 3 3-4 3-6 1M12 5v14"/></svg>Dettes</button>
+<button class="nav-item" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
+<button class="nav-item" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 15 2 2-2 3-3-1-2 1-1 3H9l-1-3-2-1-3 1-2-3 2-2v-2l-2-2 2-3 3 1 2-1 1-3h4l1 3 2 1 3-1 2 3-2 2z"/></svg>Paramètres</button>
+</nav>
+</aside>
+<main class="main">
+<header class="topbar">
+<div class="top-left"><button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="page-title">Accueil</h1></div>
+<span class="local-pill"><i></i> Hors ligne</span>
+</header>
+<div id="notice" class="notice" role="status" hidden></div>
+<section class="page active" id="page-dashboard">
+<div class="dashboard-controls"><h2>Vue d'ensemble</h2><select id="dashboard-period" class="period-select"><option value="month">Ce mois</option><option value="week">Cette semaine</option><option value="year">Cette année</option><option value="all">Depuis le début</option></select></div>
+<div class="metric-grid dashboard-metrics">
+<article class="metric-card clickable" data-page="purchases"><span>Achats</span><strong id="metric-purchases">0 FC</strong><small id="compare-purchases">—</small></article>
+<article class="metric-card clickable" data-page="sales"><span>Ventes</span><strong id="metric-sales">0 FC</strong><small id="compare-sales">—</small></article>
+<article class="metric-card clickable" data-page="analytics"><span>Bénéfice net</span><strong id="metric-profit">0 FC</strong><small id="compare-profit">—</small></article>
+<article class="metric-card clickable" data-page="products"><span>Valeur du stock</span><strong id="metric-stock">0 FC</strong><small id="metric-stock-count">0 marchandise</small></article>
 </div>
-<div class="modal-backdrop" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">Ajouter un produit</h2><button class="icon-button" id="modal-close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form id="product-form" class="entry-form"><label>Nom de la marchandise<input name="name" required maxlength="80" placeholder="Ex. Sucre"></label><label>Unité<select name="unit"><option>pièce(s)</option><option>carton(s)</option><option>kg</option><option>g</option><option>litre(s)</option><option>sac(s)</option><option>paquet(s)</option><option>boîte(s)</option><option>autre</option></select></label><label>Prix de vente habituel<input name="salePrice" type="number" min="0" step="any" required placeholder="Ex. 2000"></label><label>Seuil d'alerte<input name="alertAt" type="number" min="0" step="any" value="5"></label><button class="btn btn-dark" type="submit">Créer la marchandise</button></form></div></div>
-<script src="./app.js" defer></script>
-</body>
-</html>
+<div class="content-grid">
+<article class="panel"><div class="panel-head"><h3>Dernières opérations</h3><button class="text-btn" data-page="history">Historique</button></div><div id="recent-list" class="activity-list"><div class="empty-state">Aucune opération.</div></div></article>
+<article class="panel"><div class="panel-head"><h3>Stock faible</h3></div><div id="low-stock-list" class="simple-list"><div class="empty-state">Aucune alerte.</div></div></article>
+</div>
+</section>
+<section class="page" id="page-products">
+<div class="section-heading"><h2>Marchandises</h2><input id="product-search" type="search" placeholder="Rechercher"></div>
+<div class="table-wrap"><table><thead><tr><th>Marchandise</th><th>Acheté</th><th>Vendu</th><th>En stock</th><th>Prix d'achat moyen</th><th>Prix de vente</th></tr></thead><tbody id="products-table"></tbody></table></div>
+</section>
+<section class="page" id="page-purchases">
+<div class="section-heading"><h2>Ajouter un achat</h2></div>
+<div class="form-panel">
+<form id="purchase-form" class="entry-form purchase-entry">
+<label>Nom de la marchandise<input name="productName" list="product-options" required maxlength="80" placeholder="Ex. Sucre"></label><datalist id="product-options"></datalist>
+<label>Quantité achetée<input name="quantity" type="number" min="0.001" step="any" required placeholder="Ex. 20"></label>
+<label>Unité<select name="unit"><option>pièce(s)</option><option>carton(s)</option><option>kg</option><option>g</option><option>litre(s)</option><option>sac(s)</option><option>paquet(s)</option><option>boîte(s)</option><option>autre</option></select></label>
+<label>Prix d'achat unitaire<input name="unitCost" type="number" min="0" step="any" required placeholder="Ex. 1500"></label>
+<label>Prix de vente unitaire<input name="salePrice" type="number" min="0" step="any" required placeholder="Ex. 2000"></label>
+<label>Date d'achat<input name="date" type="date" required></label>
+<label>Fournisseur<input name="supplier" placeholder="Facultatif"></label>
+<label>Seuil d'alerte<input name="alertAt" type="number" min="0" step="any" value="5"></label>
+<div class="purchase-total">Montant total <strong id="purchase-total">0 FC</strong></div>
+<button class="btn btn-dark" type="submit">Enregistrer l'achat</button>
+</form>
+</div>
+<div class="panel"><div class="panel-head"><h3>Achats enregistrés</h3><select id="purchase-period" class="period-select"><option value="month">Ce mois</option><option value="week">Cette semaine</option><option value="year">Cette année</option><option value="all">Depuis le début</option></select></div><div class="purchase-summary"><span>Total des achats</span><strong id="purchase-period-total">0 FC</strong></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Marchandise</th><th>Quantité</th><th>Prix unitaire</th><th>Montant total</th><th>Fournisseur</th></tr></thead><tbody id="purchases-table"></tbody></table></div></div>
+</section>
+<section class="page" id="page-sales">
+<div class="section-heading"><h2>Nouvelle vente</h2></div>
+<div class="form-panel"><form id="sale-form" class="entry-form"><label>Marchandise<select name="productId" required id="sale-product"></select></label><label>Quantité vendue<input name="quantity" type="number" min="0.001" step="any" required></label><label>Prix de vente unitaire<input name="unitPrice" type="number" min="0" step="any" required></label><label>Date de vente<input name="date" type="date" required></label><label class="wide">Note<input name="note" placeholder="Facultatif"></label><button class="btn btn-dark" type="submit">Enregistrer la vente</button></form></div>
+<div class="panel"><h3>Dernières ventes</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Marchandise</th><th>Quantité</th><th>Montant</th><th>Coût</th><th>Marge</th></tr></thead><tbody id="sales-table"></tbody></table></div></div>
+</section>
+<section class="page" id="page-expenses">
+<div class="section-heading"><h2>Dépenses</h2></div><div class="form-panel"><form id="expense-form" class="entry-form"><label>Libellé<input name="label" required></label><label>Montant<input name="amount" type="number" min="0.01" step="any" required></label><label>Catégorie<select name="category"><option>Transport</option><option>Loyer</option><option>Électricité</option><option>Salaire</option><option>Communication</option><option>Autre</option></select></label><label>Date<input name="date" type="date" required></label><button class="btn btn-dark" type="submit">Enregistrer</button></form></div><div class="panel"><h3>Dépenses enregistrées</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th></tr></thead><tbody id="expenses-table"></tbody></table></div></div>
+</section>
+<section class="page" id="page-debts">
+<div class="section-heading"><h2>Dettes clients</h2></div><div class="metric-grid three"><article class="metric-card"><span>Total restant dû</span><strong id="debts-outstanding">0 FC</strong></article><article class="metric-card"><span>Créances ouvertes</span><strong id="debts-open-count">0</strong></article><article class="metric-card"><span>Remboursements reçus</span><strong id="debts-paid-total">0 FC</strong></article></div>
+<div class="form-panel"><h3>Nouvelle dette</h3><form id="debt-form" class="entry-form"><label>Nom du client<input name="customer" required maxlength="100"></label><label>Téléphone<input name="phone" type="tel"></label><label>Montant dû<input name="amount" type="number" min="0.01" step="any" required></label><label>Date<input name="date" type="date" required></label><label>Échéance<input name="dueDate" type="date"></label><label class="wide">Motif / marchandise<input name="description"></label><button class="btn btn-dark" type="submit">Enregistrer</button></form></div>
+<div class="panel"><h3>Dettes en cours</h3><div class="table-wrap"><table><thead><tr><th>Client</th><th>Motif</th><th>Date / échéance</th><th>Montant</th><th>Payé</th><th>Reste dû</th><th></th></tr></thead><tbody id="debts-table"></tbody></table></div></div>
+<div class="panel"><h3>Remboursements</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Montant reçu</th><th>Note</th></tr></thead><tbody id="debt-payments-table"></tbody></table></div></div>
+</section>
+<section class="page" id="page-analytics">
+<div class="section-heading"><h2>Statistiques</h2><select id="analytics-period" class="period-select"><option value="month">Ce mois</option><option value="week">Cette semaine</option><option value="year">Cette année</option><option value="all">Depuis le début</option></select></div>
+<div class="metric-grid three"><article class="metric-card"><span>Quantités vendues</span><strong id="stat-quantity">0</strong></article><article class="metric-card"><span>Marge brute</span><strong id="stat-margin">0 FC</strong></article><article class="metric-card"><span>Durée moyenne estimée</span><strong id="stat-duration">—</strong></article></div>
+<div class="panel"><h3>Écoulement des marchandises</h3><div class="table-wrap"><table><thead><tr><th>Produit</th><th>Vendu</th><th>Moyenne / jour</th><th>Stock</th><th>Durée estimée</th></tr></thead><tbody id="analytics-table"></tbody></table></div></div>
+<div class="panel"><h3>Résultat financier</h3><div id="financial-summary" class="finance-lines"></div></div>
+</section>
+<section class="page" id="page-history">
+<div class="section-heading"><h2>Historique</h2><button class="btn btn-light" id="export-csv">Exporter CSV</button></div><div class="toolbar"><select id="history-filter"><option value="all">Toutes les opérations</option><option value="purchase">Achats</option><option value="sale">Ventes</option><option value="expense">Dépenses</option><option value="debt">Dettes</option><option value="payment">Remboursements</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Quantité</th><th>Montant</th></tr></thead><tbody id="history-table"></tbody></table></div>
+</section>
+<section class="page" id="page-settings">
+<div class="section-heading"><h2>Paramètres</h2></div><div class="settings-grid">
+<article class="panel"><h3>Devise</h3><form id="currency-form" class="inline-form"><select name="currency" id="currency-select"><option value="FC">Franc congolais (FC)</option><option value="USD">Dollar américain (USD)</option><option value="CDF">CDF</option></select><button class="btn btn-dark">Enregistrer</button></form></article>
+<article class="panel"><h3>Sauvegarde</h3><div class="button-stack"><button class="btn btn-dark" id="backup-export">Télécharger</button><label class="btn btn-light file-label">Restaurer<input id="backup-import" type="file" accept="application/json,.json" hidden></label></div></article>
+</div>
+</section>
+<footer>GE-STOCK <span>Données privées sur cet appareil</span></footer>
+</main>
+</div>
+<nav class="bottom-nav" aria-label="Navigation principale">
+<button class="nav-item active" data-page="dashboard"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>Accueil</button>
+<button class="nav-item" data-page="products"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Marchandises</button>
+<button class="nav-item" data-page="analytics"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>Statistiques</button>
+<button class="nav-item" data-page="purchases"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>Achat</button>
+</nav>
+<script src="./app.js" defer></script></body></html>
