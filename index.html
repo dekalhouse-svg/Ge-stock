@@ -1,99 +1,67 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111"><meta name="description" content="GE-STOCK — gestion de stock hors ligne.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/ge-stock.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icons/icon-192.svg"><link rel="stylesheet" href="./styles.css"><title>GE-STOCK</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="KIPATO — suivi simple des ventes, achats, bénéfices et de la caisse. Fonctionne hors ligne.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/kipato.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.svg">
+<link rel="stylesheet" href="./styles.css">
+<title>KIPATO</title>
 </head>
 <body>
-<div class="app-shell">
-<aside class="sidebar" id="sidebar">
-<a class="brand" href="#" aria-label="GE-STOCK accueil"><img src="./icons/ge-stock.svg" alt="" class="brand-mark"><span><b>GE-STOCK</b></span></a>
-<nav class="side-nav" aria-label="Autres pages">
-<button class="nav-item" data-page="sales"><svg viewBox="0 0 24 24"><path d="M4 5h16l-1.5 14h-13L4 5Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Ventes</button>
-<button class="nav-item" data-page="expenses"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Dépenses</button>
-<button class="nav-item" data-page="debts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8c-2-2-6-1-6 1s2 2 3 2 3 1 3 3-4 3-6 1M12 5v14"/></svg>Dettes</button>
-<button class="nav-item" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
-<button class="nav-item" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 15 2 2-2 3-3-1-2 1-1 3H9l-1-3-2-1-3 1-2-3 2-2v-2l-2-2 2-3 3 1 2-1 1-3h4l1 3 2 1 3-1 2 3-2 2z"/></svg>Paramètres</button>
-</nav>
-</aside>
-<main class="main">
+<div class="app">
 <header class="topbar">
-<div class="top-left"><button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 id="page-title">Accueil</h1></div>
-<span class="local-pill"><i></i> Hors ligne</span>
+<a class="brand" href="#" aria-label="KIPATO accueil"><img src="./icons/kipato.svg" alt=""><span>KIPATO</span></a>
+<div class="top-actions"><span class="offline"><i></i> Hors ligne</span><button id="reminder-btn" class="icon-btn" type="button" title="Activer le rappel de 21 h" aria-label="Activer le rappel de 21 h"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
 </header>
-<div id="notice" class="notice" role="status" hidden></div>
-<section class="page active" id="page-dashboard">
-<div class="dashboard-controls"><h2>Vue d'ensemble</h2><select id="dashboard-period" class="period-select"><option value="month">Ce mois</option><option value="week">Cette semaine</option><option value="year">Cette année</option><option value="all">Depuis le début</option></select></div>
-<div class="metric-grid dashboard-metrics">
-<article class="metric-card clickable" data-page="purchases"><span>Achats</span><strong id="metric-purchases">0 FC</strong><small id="compare-purchases">—</small></article>
-<article class="metric-card clickable" data-page="sales"><span>Ventes</span><strong id="metric-sales">0 FC</strong><small id="compare-sales">—</small></article>
-<article class="metric-card clickable" data-page="analytics"><span>Bénéfice net</span><strong id="metric-profit">0 FC</strong><small id="compare-profit">—</small></article>
-<article class="metric-card clickable" data-page="products"><span>Valeur du stock</span><strong id="metric-stock">0 FC</strong><small id="metric-stock-count">0 marchandise</small></article>
+<main>
+<section class="page active" id="page-home">
+<div class="heading"><div><p class="eyebrow">SUIVI FINANCIER</p><h1>Vue générale</h1></div><select id="period"><option value="week">Cette semaine</option><option value="month">Ce mois</option><option value="year">Cette année</option><option value="all">Depuis le début</option></select></div>
+<div class="summary-grid">
+<article class="summary sales"><span>Ventes</span><strong id="total-sales">0 FC</strong></article>
+<article class="summary purchases"><span>Achats</span><strong id="total-purchases">0 FC</strong></article>
+<article class="summary profit"><span>Bénéfices</span><strong id="total-profit">0 FC</strong></article>
 </div>
-<div class="content-grid">
-<article class="panel"><div class="panel-head"><h3>Dernières opérations</h3><button class="text-btn" data-page="history">Historique</button></div><div id="recent-list" class="activity-list"><div class="empty-state">Aucune opération.</div></div></article>
-<article class="panel"><div class="panel-head"><h3>Stock faible</h3></div><div id="low-stock-list" class="simple-list"><div class="empty-state">Aucune alerte.</div></div></article>
-</div>
-</section>
-<section class="page" id="page-products">
-<div class="section-heading"><h2>Marchandises</h2><input id="product-search" type="search" placeholder="Rechercher"></div>
-<div class="table-wrap"><table><thead><tr><th>Marchandise</th><th>Acheté</th><th>Vendu</th><th>En stock</th><th>Prix d'achat moyen</th><th>Prix de vente</th></tr></thead><tbody id="products-table"></tbody></table></div>
-</section>
-<section class="page" id="page-purchases">
-<div class="section-heading"><h2>Ajouter un achat</h2></div>
-<div class="form-panel">
-<form id="purchase-form" class="entry-form purchase-entry">
-<label>Nom de la marchandise<input name="productName" list="product-options" required maxlength="80" placeholder="Ex. Sucre"></label><datalist id="product-options"></datalist>
-<label>Quantité achetée<input name="quantity" type="number" min="0.001" step="any" required placeholder="Ex. 20"></label>
-<label>Unité<select name="unit"><option>pièce(s)</option><option>carton(s)</option><option>kg</option><option>g</option><option>litre(s)</option><option>sac(s)</option><option>paquet(s)</option><option>boîte(s)</option><option>autre</option></select></label>
-<label>Prix d'achat unitaire<input name="unitCost" type="number" min="0" step="any" required placeholder="Ex. 1500"></label>
-<label>Prix de vente unitaire<input name="salePrice" type="number" min="0" step="any" required placeholder="Ex. 2000"></label>
-<label>Date d'achat<input name="date" type="date" required></label>
-<label>Fournisseur<input name="supplier" placeholder="Facultatif"></label>
-<label>Seuil d'alerte<input name="alertAt" type="number" min="0" step="any" value="5"></label>
-<div class="purchase-total">Montant total <strong id="purchase-total">0 FC</strong></div>
-<button class="btn btn-dark" type="submit">Enregistrer l'achat</button>
+<section class="panel chart-panel"><div class="panel-title"><div><h2>Évolution des ventes</h2><p>Cette semaine comparée à la semaine passée</p></div><span class="trend" id="weekly-trend">—</span></div><div id="weekly-chart" class="chart" aria-label="Graphique comparatif des ventes de la semaine"></div><div class="legend"><span><i class="current"></i> Cette semaine</span><span><i class="previous"></i> Semaine passée</span></div></section>
+<div class="section-line"><h2>Enregistrement du jour</h2><span id="today-label"></span></div>
+<form id="daily-form" class="panel form">
+<input type="hidden" name="id">
+<label>Date<input type="date" name="date" required></label>
+<label>Total des ventes (FC)<input type="number" name="sales" min="0" step="1" inputmode="numeric" placeholder="Ex. 50 000" required></label>
+<label>Total des achats (FC)<input type="number" name="purchases" min="0" step="1" inputmode="numeric" placeholder="Ex. 20 000" required></label>
+<label>Bénéfice du jour (FC)<input type="number" name="profit" min="0" step="1" inputmode="numeric" placeholder="Saisir le bénéfice" required></label>
+<div class="form-actions"><button class="primary" type="submit" id="daily-submit">Enregistrer la journée</button><button class="secondary" type="button" id="daily-reset" hidden>Annuler</button></div>
 </form>
-</div>
-<div class="panel"><div class="panel-head"><h3>Achats enregistrés</h3><select id="purchase-period" class="period-select"><option value="month">Ce mois</option><option value="week">Cette semaine</option><option value="year">Cette année</option><option value="all">Depuis le début</option></select></div><div class="purchase-summary"><span>Total des achats</span><strong id="purchase-period-total">0 FC</strong></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Marchandise</th><th>Quantité</th><th>Prix unitaire</th><th>Montant total</th><th>Fournisseur</th></tr></thead><tbody id="purchases-table"></tbody></table></div></div>
-</section>
-<section class="page" id="page-sales">
-<div class="section-heading"><h2>Nouvelle vente</h2></div>
-<div class="form-panel"><form id="sale-form" class="entry-form"><label>Marchandise<select name="productId" required id="sale-product"></select></label><label>Quantité vendue<input name="quantity" type="number" min="0.001" step="any" required></label><label>Prix de vente unitaire<input name="unitPrice" type="number" min="0" step="any" required></label><label>Date de vente<input name="date" type="date" required></label><label class="wide">Note<input name="note" placeholder="Facultatif"></label><button class="btn btn-dark" type="submit">Enregistrer la vente</button></form></div>
-<div class="panel"><h3>Dernières ventes</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Marchandise</th><th>Quantité</th><th>Montant</th><th>Coût</th><th>Marge</th></tr></thead><tbody id="sales-table"></tbody></table></div></div>
-</section>
-<section class="page" id="page-expenses">
-<div class="section-heading"><h2>Dépenses</h2></div><div class="form-panel"><form id="expense-form" class="entry-form"><label>Libellé<input name="label" required></label><label>Montant<input name="amount" type="number" min="0.01" step="any" required></label><label>Catégorie<select name="category"><option>Transport</option><option>Loyer</option><option>Électricité</option><option>Salaire</option><option>Communication</option><option>Autre</option></select></label><label>Date<input name="date" type="date" required></label><button class="btn btn-dark" type="submit">Enregistrer</button></form></div><div class="panel"><h3>Dépenses enregistrées</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th></tr></thead><tbody id="expenses-table"></tbody></table></div></div>
-</section>
-<section class="page" id="page-debts">
-<div class="section-heading"><h2>Dettes clients</h2></div><div class="metric-grid three"><article class="metric-card"><span>Total restant dû</span><strong id="debts-outstanding">0 FC</strong></article><article class="metric-card"><span>Créances ouvertes</span><strong id="debts-open-count">0</strong></article><article class="metric-card"><span>Remboursements reçus</span><strong id="debts-paid-total">0 FC</strong></article></div>
-<div class="form-panel"><h3>Nouvelle dette</h3><form id="debt-form" class="entry-form"><label>Nom du client<input name="customer" required maxlength="100"></label><label>Téléphone<input name="phone" type="tel"></label><label>Montant dû<input name="amount" type="number" min="0.01" step="any" required></label><label>Date<input name="date" type="date" required></label><label>Échéance<input name="dueDate" type="date"></label><label class="wide">Motif / marchandise<input name="description"></label><button class="btn btn-dark" type="submit">Enregistrer</button></form></div>
-<div class="panel"><h3>Dettes en cours</h3><div class="table-wrap"><table><thead><tr><th>Client</th><th>Motif</th><th>Date / échéance</th><th>Montant</th><th>Payé</th><th>Reste dû</th><th></th></tr></thead><tbody id="debts-table"></tbody></table></div></div>
-<div class="panel"><h3>Remboursements</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Montant reçu</th><th>Note</th></tr></thead><tbody id="debt-payments-table"></tbody></table></div></div>
-</section>
-<section class="page" id="page-analytics">
-<div class="section-heading"><h2>Statistiques</h2><select id="analytics-period" class="period-select"><option value="month">Ce mois</option><option value="week">Cette semaine</option><option value="year">Cette année</option><option value="all">Depuis le début</option></select></div>
-<div class="metric-grid three"><article class="metric-card"><span>Quantités vendues</span><strong id="stat-quantity">0</strong></article><article class="metric-card"><span>Marge brute</span><strong id="stat-margin">0 FC</strong></article><article class="metric-card"><span>Durée moyenne estimée</span><strong id="stat-duration">—</strong></article></div>
-<div class="panel"><h3>Écoulement des marchandises</h3><div class="table-wrap"><table><thead><tr><th>Produit</th><th>Vendu</th><th>Moyenne / jour</th><th>Stock</th><th>Durée estimée</th></tr></thead><tbody id="analytics-table"></tbody></table></div></div>
-<div class="panel"><h3>Résultat financier</h3><div id="financial-summary" class="finance-lines"></div></div>
+<section class="panel recent"><div class="panel-title"><h2>Dernières journées</h2><button class="link-btn" data-page="history">Tout voir</button></div><div id="recent-days" class="records"><p class="empty">Aucune journée enregistrée.</p></div></section>
 </section>
 <section class="page" id="page-history">
-<div class="section-heading"><h2>Historique</h2><button class="btn btn-light" id="export-csv">Exporter CSV</button></div><div class="toolbar"><select id="history-filter"><option value="all">Toutes les opérations</option><option value="purchase">Achats</option><option value="sale">Ventes</option><option value="expense">Dépenses</option><option value="debt">Dettes</option><option value="payment">Remboursements</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Quantité</th><th>Montant</th></tr></thead><tbody id="history-table"></tbody></table></div>
+<div class="heading"><div><p class="eyebrow">TOUTES LES ENTRÉES</p><h1>Historique</h1></div><select id="history-period"><option value="all">Toutes les dates</option><option value="month">Ce mois</option><option value="week">Cette semaine</option><option value="year">Cette année</option></select></div>
+<div class="panel"><div id="history-list" class="records"><p class="empty">Aucune journée enregistrée.</p></div></div>
 </section>
-<section class="page" id="page-settings">
-<div class="section-heading"><h2>Paramètres</h2></div><div class="settings-grid">
-<article class="panel"><h3>Devise</h3><form id="currency-form" class="inline-form"><select name="currency" id="currency-select"><option value="FC">Franc congolais (FC)</option><option value="USD">Dollar américain (USD)</option><option value="CDF">CDF</option></select><button class="btn btn-dark">Enregistrer</button></form></article>
-<article class="panel"><h3>Sauvegarde</h3><div class="button-stack"><button class="btn btn-dark" id="backup-export">Télécharger</button><label class="btn btn-light file-label">Restaurer<input id="backup-import" type="file" accept="application/json,.json" hidden></label></div></article>
-</div>
+<section class="page" id="page-cash">
+<div class="heading"><div><p class="eyebrow">ARGENT MIS DE CÔTÉ</p><h1>Caisse</h1></div></div>
+<div class="cash-total"><span>Total en caisse</span><strong id="cash-balance">0 FC</strong><small>Dépôts − Retraits</small></div>
+<div class="cash-stats"><article><span>Total dépôts</span><strong id="cash-deposits">0 FC</strong></article><article><span>Total retraits</span><strong id="cash-withdrawals">0 FC</strong></article></div>
+<div class="cash-actions"><button class="primary" id="show-deposit" type="button">+ Dépôt</button><button class="secondary" id="show-withdrawal" type="button">− Retrait</button></div>
+<form id="cash-form" class="panel form" hidden>
+<div class="form-title"><h2 id="cash-form-title">Nouveau dépôt</h2><button type="button" id="cash-cancel" class="close-btn" aria-label="Fermer">×</button></div>
+<input type="hidden" name="type" value="deposit">
+<label>Date<input type="date" name="date" required></label>
+<label>Montant (FC)<input type="number" name="amount" min="1" step="1" inputmode="numeric" placeholder="Ex. 10 000" required></label>
+<label id="reason-wrap" hidden>Motif (facultatif)<input name="reason" maxlength="160" placeholder="Pourquoi ce retrait ?"></label>
+<button class="primary" type="submit" id="cash-submit">Enregistrer le dépôt</button>
+</form>
+<section class="panel recent"><div class="panel-title"><h2>Historique de la caisse</h2></div><div id="cash-list" class="records"><p class="empty">Aucune opération enregistrée.</p></div></section>
 </section>
-<footer>GE-STOCK <span>Données privées sur cet appareil</span></footer>
 </main>
-</div>
 <nav class="bottom-nav" aria-label="Navigation principale">
-<button class="nav-item active" data-page="dashboard"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>Accueil</button>
-<button class="nav-item" data-page="products"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Marchandises</button>
-<button class="nav-item" data-page="analytics"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>Statistiques</button>
-<button class="nav-item" data-page="purchases"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>Achat</button>
+<button class="nav-item active" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>Accueil</button>
+<button class="nav-item" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
+<button class="nav-item" data-page="cash"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M15 14h2"/></svg>Caisse</button>
 </nav>
-<script src="./app.js" defer></script></body></html>
+<div id="notice" class="notice" role="status" hidden></div>
+<script src="./app.js" defer></script>
+</body></html>
