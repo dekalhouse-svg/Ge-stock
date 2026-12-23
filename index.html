@@ -58,6 +58,14 @@
 <label class="full-field">Description (facultatif)<input name="description" maxlength="180" placeholder="Motif de la dette"></label>
 <div class="form-actions"><button class="primary" type="submit" id="debt-submit">Enregistrer la dette</button><button class="secondary" type="button" id="debt-reset" hidden>Annuler</button></div>
 </form>
+<form id="payment-form" class="panel form" hidden>
+<div class="form-title"><h2 id="payment-title">Nouveau remboursement</h2><button type="button" id="payment-cancel" class="close-btn" aria-label="Fermer">×</button></div>
+<input type="hidden" name="debtId">
+<label>Montant reçu (FC)<input name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 2 000" required></label>
+<label>Date du remboursement<input name="date" type="date" required></label>
+<p id="payment-remaining" class="payment-remaining full-field"></p>
+<button class="primary" type="submit">Enregistrer le remboursement</button>
+</form>
 <label class="debt-search-label">Rechercher un client<input id="debt-search" type="search" placeholder="Nom ou numéro de téléphone"></label>
 <div class="debt-filter"><select id="debt-filter" aria-label="Filtrer les dettes"><option value="all">Toutes les dettes</option><option value="open">Encore à payer</option><option value="paid">Entièrement payées</option></select></div>
 <section class="panel recent"><div id="debt-list" class="records"><p class="empty">Aucune dette enregistrée.</p></div></section>
