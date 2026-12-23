@@ -11,6 +11,9 @@ KIPATO est une petite application privée de suivi financier pour commerce. Elle
 - Installation PWA et interface mise en cache pour le fonctionnement hors ligne.
 - Données conservées localement dans IndexedDB.
 
+- Gestion des dettes clients, remboursements partiels, recherche et suivi du solde restant.
+- Les remboursements de dettes ne sont jamais ajoutés automatiquement à la caisse.
+
 ## Rappel de 21 h
 Le rappel utilise les notifications du navigateur et un minuteur local. Pour une application web 100 % hors ligne, le rappel est déclenché lorsque KIPATO reste ouvert. Les navigateurs ne garantissent pas l'exécution d'un minuteur lorsque l'application est complètement fermée. Une notification garantie en arrière-plan nécessiterait une application Android native avec une alarme locale.
 
