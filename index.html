@@ -15,7 +15,8 @@
 <div class="app">
 <header class="topbar">
 <a class="brand" href="#" aria-label="KIPATO accueil"><img src="./icons/kipato.svg" alt=""><span>KIPATO</span></a>
-<div class="top-actions"><span class="offline"><i></i> Hors ligne</span><button id="reminder-btn" class="icon-btn" type="button" title="Activer le rappel de 21 h" aria-label="Activer le rappel de 21 h"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="top-actions"><span class="offline"><i></i> Hors ligne</span><button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="reminder-btn" class="icon-btn" type="button" title="Activer le rappel de 21 h" aria-label="Activer le rappel de 21 h"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div id="top-menu" class="top-menu" hidden><button type="button" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button><button type="button" data-page="notes"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>Notes</button></div>
 </header>
 <main>
 <section class="page active" id="page-home">
@@ -85,12 +86,25 @@
 </form>
 <section class="panel recent"><div class="panel-title"><h2>Historique de la caisse</h2></div><div id="cash-list" class="records"><p class="empty">Aucune opération enregistrée.</p></div></section>
 </section>
+<section class="page" id="page-notes">
+<div class="heading"><div><p class="eyebrow">CARNET DE GESTION</p><h1>Notes</h1></div><button class="primary" id="show-note" type="button">+ Nouvelle note</button></div>
+<form id="note-form" class="panel form" hidden>
+<div class="form-title"><h2 id="note-form-title">Nouvelle note</h2><button type="button" id="note-cancel" class="close-btn" aria-label="Fermer">×</button></div>
+<input type="hidden" name="id">
+<label>Date<input type="date" name="date" required></label>
+<label>Objet<input type="text" name="title" maxlength="100" placeholder="Ex. Entrée de marchandises" required></label>
+<label class="full-field">Détails<textarea name="details" rows="4" maxlength="1200" placeholder="Ex. Entrée de 20 sacs de sucre..." required></textarea></label>
+<label>Montant concerné (FC)<input type="number" name="amount" min="0" step="1" inputmode="numeric" placeholder="Facultatif"></label>
+<div class="form-actions"><button class="primary" type="submit" id="note-submit">Enregistrer la note</button><button class="secondary" type="button" id="note-reset" hidden>Annuler</button></div>
+<p class="note-hint full-field">Les notes servent uniquement à garder une trace. Elles ne modifient ni les ventes, ni la caisse, ni les dettes.</p>
+</form>
+<section class="panel recent"><div class="panel-title"><h2>Mes notes</h2><span id="notes-count" class="notes-count">0 note</span></div><div id="notes-list" class="records"><p class="empty">Aucune note enregistrée.</p></div></section>
+</section>
 </main>
 <nav class="bottom-nav" aria-label="Navigation principale">
 <button class="nav-item active" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>Accueil</button>
-<button class="nav-item" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button>
-<button class="nav-item" data-page="debts"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 6h13M8 10h8M8 14h6"/></svg>Dettes</button>
 <button class="nav-item" data-page="cash"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M15 14h2"/></svg>Caisse</button>
+<button class="nav-item" data-page="debts"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 6h13M8 10h8M8 14h6"/></svg>Dette</button>
 </nav>
 <div id="notice" class="notice" role="status" hidden></div>
 <script src="./app.js" defer></script>
