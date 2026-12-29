@@ -14,7 +14,7 @@ from psycopg.types.json import Jsonb
 from pwdlib import PasswordHash
 
 DATABASE_URL = os.getenv("DATABASE_URL", "")
-JWT_SECRET = os.getenv("JWT_SECRET", "")
+JWT_SECRET = os.getenv("JWT_SECRET", "") or os.getenv("V.JWT_SECRET", "")
 CORS_ORIGINS = [x.strip() for x in os.getenv("CORS_ORIGINS", "https://kipato.onrender.com").split(",") if x.strip()]
 password_hasher = PasswordHash.recommended()
 bearer = HTTPBearer(auto_error=False)
