@@ -1,6 +1,5 @@
 import os
 import re
-import hmac
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 
@@ -16,7 +15,6 @@ from pwdlib import PasswordHash
 
 DATABASE_URL = os.getenv("DATABASE_URL", "")
 JWT_SECRET = os.getenv("JWT_SECRET", "")
-REGISTRATION_KEY = os.getenv("REGISTRATION_KEY", "")
 CORS_ORIGINS = [x.strip() for x in os.getenv("CORS_ORIGINS", "https://kipato.onrender.com").split(",") if x.strip()]
 password_hasher = PasswordHash.recommended()
 bearer = HTTPBearer(auto_error=False)
@@ -31,7 +29,7 @@ app.add_middleware(
 )
 
 def require_config():
-    if not DATABASE_URL or not JWT_SECRET or not REGISTRATION_KEY:
+    if not DATABASE_URL or not JWT_SECRET:
         raise HTTPException(status_code=503, detail="Configuration du serveur incomplète. Réessayez plus tard.")
 
 def connect():
@@ -51,7 +49,6 @@ class Credentials(BaseModel):
 
 class RegisterInput(Credentials):
     password: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
-    setup_key: str = Field(min_length=16, max_length=256)
 
 class SyncChange(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -81,7 +78,7 @@ def current_account(credentials: HTTPAuthorizationCredentials | None = Depends(b
 
 @app.get("/healthz")
 def health():
-    configured = bool(DATABASE_URL and JWT_SECRET and REGISTRATION_KEY)
+    configured = bool(DATABASE_URL and JWT_SECRET)
     if configured:
         with connect() as conn:
             conn.execute("SELECT 1")
@@ -90,8 +87,6 @@ def health():
 @app.post("/auth/register")
 def register(data: RegisterInput):
     require_config()
-    if not hmac.compare_digest(data.setup_key, REGISTRATION_KEY):
-        raise HTTPException(status_code=403, detail="Code d’activation incorrect.")
     email = data.email.strip().lower()
     if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
         raise HTTPException(status_code=422, detail="Adresse e-mail invalide.")
