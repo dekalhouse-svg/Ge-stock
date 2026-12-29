@@ -50,7 +50,7 @@ class Credentials(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 class RegisterInput(Credentials):
-    password: str = Field(min_length=6, max_length=6, pattern=r"^\\d{6}$")
+    password: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
     setup_key: str = Field(min_length=16, max_length=256)
 
 class SyncChange(BaseModel):
