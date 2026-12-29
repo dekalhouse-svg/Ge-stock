@@ -15,8 +15,8 @@
 <div class="app">
 <header class="topbar">
 <a class="brand" href="#" aria-label="KIPATO accueil"><img src="./icons/kipato.svg" alt=""><span>KIPATO</span></a>
-<div class="top-actions"><span class="offline"><i></i> Hors ligne</span><button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="reminder-btn" class="icon-btn" type="button" title="Activer le rappel de 21 h" aria-label="Activer le rappel de 21 h"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
-<div id="top-menu" class="top-menu" hidden><button type="button" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button><button type="button" data-page="notes"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>Notes</button></div>
+<div class="top-actions"><span class="offline"><i></i> <span id="sync-label">Mode local</span></span><button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="reminder-btn" class="icon-btn" type="button" title="Activer le rappel de 21 h" aria-label="Activer le rappel de 21 h"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div id="top-menu" class="top-menu" hidden><button type="button" data-page="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button><button type="button" data-page="notes"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>Notes</button><button type="button" data-page="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Compte et sauvegarde</button></div>
 </header>
 <main>
 <section class="page active" id="page-home">
@@ -99,6 +99,27 @@
 <p class="note-hint full-field">Les notes servent uniquement à garder une trace. Elles ne modifient ni les ventes, ni la caisse, ni les dettes.</p>
 </form>
 <section class="panel recent"><div class="panel-title"><h2>Mes notes</h2><span id="notes-count" class="notes-count">0 note</span></div><div id="notes-list" class="records"><p class="empty">Aucune note enregistrée.</p></div></section>
+</section>
+<section class="page" id="page-account">
+<div class="heading"><div><p class="eyebrow">SAUVEGARDE PERSONNELLE</p><h1>Compte</h1></div></div>
+<section class="panel account-status"><div class="panel-title"><h2 id="account-status">Mode local — aucune connexion</h2></div><p id="account-email" class="account-email"></p><button class="secondary" id="logout-btn" type="button" hidden>Se déconnecter</button></section>
+<section class="panel">
+<div class="panel-title"><h2>Créer mon compte</h2></div>
+<form id="register-form" class="form account-form">
+<label class="full-field">Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
+<label class="full-field">Mot de passe<input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+<label class="full-field">Code d’activation<input type="password" name="setup_key" autocomplete="off" required></label>
+<button class="primary full-field" type="submit">Créer mon compte</button>
+</form>
+</section>
+<section class="panel">
+<div class="panel-title"><h2>Connexion</h2></div>
+<form id="login-form" class="form account-form">
+<label class="full-field">Adresse e-mail<input type="email" name="email" autocomplete="username" required></label>
+<label class="full-field">Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="primary full-field" type="submit">Se connecter</button>
+</form>
+</section>
 </section>
 </main>
 <nav class="bottom-nav" aria-label="Navigation principale">
