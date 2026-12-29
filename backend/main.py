@@ -14,9 +14,9 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from pwdlib import PasswordHash
 
-DATABASE_URL = os.environ["DATABASE_URL"]
-JWT_SECRET = os.environ["JWT_SECRET"]
-REGISTRATION_KEY = os.environ["REGISTRATION_KEY"]
+DATABASE_URL = os.getenv("DATABASE_URL", "")
+JWT_SECRET = os.getenv("JWT_SECRET", "")
+REGISTRATION_KEY = os.getenv("REGISTRATION_KEY", "")
 CORS_ORIGINS = [x.strip() for x in os.getenv("CORS_ORIGINS", "https://kipato.onrender.com").split(",") if x.strip()]
 password_hasher = PasswordHash.recommended()
 bearer = HTTPBearer(auto_error=False)
@@ -30,7 +30,12 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 
+def require_config():
+    if not DATABASE_URL or not JWT_SECRET or not REGISTRATION_KEY:
+        raise HTTPException(status_code=503, detail="Configuration du serveur incomplète. Réessayez plus tard.")
+
 def connect():
+    require_config()
     return psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=10)
 
 def issue_token(account_id: str) -> str:
@@ -75,12 +80,15 @@ def current_account(credentials: HTTPAuthorizationCredentials | None = Depends(b
 
 @app.get("/healthz")
 def health():
-    with connect() as conn:
-        conn.execute("SELECT 1")
-    return {"ok": True, "service": "kipato-sync"}
+    configured = bool(DATABASE_URL and JWT_SECRET and REGISTRATION_KEY)
+    if configured:
+        with connect() as conn:
+            conn.execute("SELECT 1")
+    return {"ok": True, "configured": configured, "service": "kipato-sync"}
 
 @app.post("/auth/register")
 def register(data: RegisterInput):
+    require_config()
     if not hmac.compare_digest(data.setup_key, REGISTRATION_KEY):
         raise HTTPException(status_code=403, detail="Code d’activation incorrect.")
     email = data.email.strip().lower()
@@ -103,6 +111,7 @@ def register(data: RegisterInput):
 
 @app.post("/auth/login")
 def login(data: Credentials):
+    require_config()
     email = data.email.strip().lower()
     with connect() as conn:
         row = conn.execute("SELECT id, email, password_hash FROM kipato_account WHERE email = %s", (email,)).fetchone()
