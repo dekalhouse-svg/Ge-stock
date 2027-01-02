@@ -26,7 +26,23 @@
 <article class="summary purchases"><span>Achats</span><strong id="total-purchases">0 FC</strong></article>
 <article class="summary profit"><span>Bénéfices</span><strong id="total-profit">0 FC</strong></article>
 </div>
-<section class="panel chart-panel"><div class="panel-title"><div><h2>Évolution des ventes</h2><p>Cette semaine comparée à la semaine passée</p></div><span class="trend" id="weekly-trend">—</span></div><div id="weekly-chart" class="chart" aria-label="Graphique comparatif des ventes de la semaine"></div><div class="legend"><span><i class="current"></i> Cette semaine</span><span><i class="previous"></i> Semaine passée</span></div><div class="compare-grid"><article><span>Cette semaine</span><strong id="week-current-total">0 FC</strong></article><article><span>Semaine passée</span><strong id="week-previous-total">0 FC</strong></article></div><div class="compare-heading"><h3>Comparaison mensuelle</h3><span class="trend" id="month-trend">—</span></div><div class="compare-grid"><article><span>Mois actuel</span><strong id="month-current-total">0 FC</strong></article><article><span>Mois précédent</span><strong id="month-previous-total">0 FC</strong></article></div></section>
+<section class="panel chart-panel">
+<div class="panel-title"><div><h2>Comparaison hebdomadaire</h2><p id="weekly-period-label">Cette semaine et la semaine précédente</p></div><span class="trend" id="weekly-trend">—</span></div>
+<div class="week-navigation"><button type="button" id="week-prev" aria-label="Semaine précédente">&lt;</button><strong id="week-range-label">Cette semaine</strong><button type="button" id="week-next" aria-label="Semaine suivante" disabled>&gt;</button></div>
+<div id="weekly-chart" class="chart" aria-label="Graphique comparatif des ventes de deux semaines"></div>
+<div class="legend"><span><i class="current"></i> Semaine sélectionnée</span><span><i class="previous"></i> Semaine précédente</span></div>
+<div class="compare-grid"><article><span id="week-current-label">Semaine sélectionnée</span><strong id="week-current-total">0 FC</strong></article><article><span id="week-previous-label">Semaine précédente</span><strong id="week-previous-total">0 FC</strong></article></div>
+<div class="compare-heading"><h3>Comparaison mensuelle</h3><span class="trend" id="month-trend">—</span></div>
+<div id="month-chart" class="period-bars" aria-label="Comparaison des ventes du mois actuel et du mois précédent"></div>
+<div class="compare-grid"><article><span>Mois actuel</span><strong id="month-current-total">0 FC</strong></article><article><span>Mois précédent</span><strong id="month-previous-total">0 FC</strong></article></div>
+<div class="compare-heading"><h3>Comparaison annuelle</h3><span class="trend" id="year-trend">—</span></div>
+<div id="year-chart" class="period-bars" aria-label="Comparaison des ventes de cette année et de l'année précédente"></div>
+<div class="compare-grid"><article><span>Cette année</span><strong id="year-current-total">0 FC</strong></article><article><span>Année passée</span><strong id="year-previous-total">0 FC</strong></article></div>
+</section>
+<section class="panel record-panel"><div class="panel-title"><div><h2>Records de ventes</h2><p>Montants les plus élevés et les plus faibles par période</p></div></div>
+<div id="sales-records" class="sales-records"></div>
+<div class="compare-heading"><h3>Historique des périodes</h3></div><div id="record-history" class="record-history"></div>
+</section>
 <div class="section-line"><h2>Enregistrement du jour</h2><span id="today-label"></span></div>
 <form id="daily-form" class="panel form">
 <input type="hidden" name="id">
